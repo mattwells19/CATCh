@@ -7,12 +7,20 @@ import {
   NavigationMenuContent,
   NavigationMenuLink,
 } from "@radix-ui/react-navigation-menu";
-import { routeCategories, routes } from "./routes.ts";
+import { routeCategories, routes, getMerchStoreRoute } from "./routes.ts";
 
 import FullLogo from "~/images/CATCh-big-tagline.webp";
 import "../../styles/desktop-nav.css";
 
-export const DesktopNav = (): ReactElement => {
+interface DesktopNavProps {
+  merchSiteUrl: string | null;
+}
+
+export const DesktopNav = ({ merchSiteUrl }: DesktopNavProps): ReactElement => {
+    if (merchSiteUrl) {
+      routes["Merch"] = [getMerchStoreRoute(merchSiteUrl)]
+    }
+
   return (
     <NavigationMenu
       skipDelayDuration={500}
@@ -26,7 +34,9 @@ export const DesktopNav = (): ReactElement => {
         />
       </a>
       <NavigationMenuList className="flex items-center">
-        {routeCategories.map((routeCategory) => (
+        {routeCategories
+          .filter((routeCategory) => routes[routeCategory].length > 0)
+          .map((routeCategory) => (
           <NavigationMenuItem
             value={routeCategory}
             key={routeCategory}
