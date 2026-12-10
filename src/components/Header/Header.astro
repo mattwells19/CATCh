@@ -1,13 +1,16 @@
 ---
+import { getFeatureFlag } from "~/api/getFeatureFlag";
 import { DesktopNav } from "./DesktopNav.tsx";
 import MobileNav from "./MobileNav.astro";
+
+const merchSiteUrl = await getFeatureFlag("merch-site");
 ---
 
 <header class="w-full sticky top-0 z-50 bg-peach">
   <div class="hidden lg:block">
-    <DesktopNav client:visible />
+    <DesktopNav client:visible merchSiteUrl={merchSiteUrl} />
   </div>
   <div class="block lg:hidden overflow-hidden">
-    <MobileNav />
+    <MobileNav merchSiteUrl={merchSiteUrl} />
   </div>
 </header>

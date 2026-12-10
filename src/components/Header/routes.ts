@@ -74,7 +74,14 @@ export const routes: Record<string, Array<Route>> = {
     //   path: "/uhhh-idk",
     // },
   ],
+  "Merch": [],
 };
+
+export const getMerchStoreRoute = (merchSiteUrl: string): Route => ({
+  label: 'Visit the merch store!',
+  path: merchSiteUrl,
+  isExternal: true,
+});
 
 export const routeCategories = Object.keys(routes) as Array<
   keyof typeof routes
