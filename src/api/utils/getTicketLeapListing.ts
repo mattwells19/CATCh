@@ -88,7 +88,7 @@ export async function getTicketLeapEventListings(
       name: event.attributes.name,
       image: event.attributes.image
         ? `https:${event.attributes.image}`
-        : "/images/CATCh-Placeholder.svg",
+        : "/svgs/CATCh-Placeholder.svg",
       date: toDate(listing.start, { timeZone: "America/New_York" }),
       listingUrl: `https://events.ticketleap.com/tickets/${
         event.attributes.slug
