@@ -1,6 +1,6 @@
 <h1 align="center">
 <div>
-   <img src="./src/images/laughing-dot.png" alt="Cooped Up Logo" width="100" />
+   <img src="./src/images/laughing-card-lady.svg" alt="CATCh Logo" width="100" />
 </div>
   Comedy Arts Theater of Charlotte
 </h1>

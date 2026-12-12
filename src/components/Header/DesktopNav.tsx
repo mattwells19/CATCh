@@ -9,7 +9,7 @@ import {
 } from "@radix-ui/react-navigation-menu";
 import { routeCategories, routes, getMerchStoreRoute } from "./routes.ts";
 
-import FullLogo from "~/images/CATCh-big-tagline.webp";
+import LaughingCardLady from "../../images/laughing-card-lady.svg";
 import "../../styles/desktop-nav.css";
 
 interface DesktopNavProps {
@@ -28,15 +28,15 @@ export const DesktopNav = ({ merchSiteUrl }: DesktopNavProps): ReactElement => {
     >
       <a href="/" aria-label="Home" className="shrink-0">
         <img
-          src={FullLogo.src}
-          className="w-64"
+          src={LaughingCardLady.src}
+          className="w-18"
           alt="CATCh - Comedy Arts Theater of Charlotte"
         />
       </a>
       <NavigationMenuList className="flex items-center">
         {routeCategories
           .filter((routeCategory) => routes[routeCategory].length > 0)
-          .map((routeCategory) => (
+          .map((routeCategory, rcIndex, allRCs) => (
           <NavigationMenuItem
             value={routeCategory}
             key={routeCategory}
@@ -60,7 +60,10 @@ export const DesktopNav = ({ merchSiteUrl }: DesktopNavProps): ReactElement => {
                 </svg>
               </span>
             </NavigationMenuTrigger>
-            <NavigationMenuContent className="nav-menu-content absolute top-[85%] left-0 w-64 bg-primary-purple rounded-lg p-4 shadow-lg">
+            <NavigationMenuContent
+              className="nav-menu-content absolute top-[85%] left-0 w-64 bg-primary-purple rounded-lg p-4 shadow-lg"
+              style={rcIndex === allRCs.length - 1 ? { right: 0, left: 'auto' } : undefined}
+            >
               <ul className="flex flex-col gap-4">
                 {routes[routeCategory].map((route) => (
                   <li key={route.label}>
