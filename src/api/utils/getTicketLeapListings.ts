@@ -111,7 +111,7 @@ export async function getTicketLeapListings(
         if (imageUrl) {
           imageUrl = imageUrl.startsWith("//") ? `https:${imageUrl}` : imageUrl;
         } else {
-          imageUrl = "/images/CATCh-Placeholder.jpg";
+          imageUrl = "/svgs/CATCh-Placeholder.svg";
         }
 
         return {
