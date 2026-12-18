@@ -7,9 +7,10 @@ import {
   isSameMonth,
   setDate,
   isMatch,
+  formatISO,
 } from "date-fns";
 
-import { getShowListings } from "~/api/getShowListings";
+import { getVenvyEvents } from "~/api/getVenvyEvents";
 
 import { getNow } from "~/utils/getNow";
 import RootLayout from "~/layouts/RootLayout.astro";
@@ -44,9 +45,10 @@ const fromDate: Date = (() => {
 
 const toDate = setDate(addMonths(fromDate, 1), 1);
 
-const upcomingShows = await getShowListings({
-  start: fromDate,
-  end: toDate,
+const upcomingShows = await getVenvyEvents({
+  startDate: formatISO(fromDate) as ISODate,
+  endDate: formatISO(toDate) as ISODate,
+  eventTypes: ["Show"],
 });
 
 const startOfFromDateMonth = setDate(fromDate, 1);

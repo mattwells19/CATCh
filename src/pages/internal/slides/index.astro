@@ -1,9 +1,9 @@
 ---
-import { addWeeks } from "date-fns";
+import { addWeeks, formatISO } from "date-fns";
 
 import InternalLayout from "~/layouts/InternalLayout.astro";
 import { getPreshowSlideDecks } from "~/api/getPreshowSlides";
-import { getShowListings } from "~/api/getShowListings";
+import { getVenvyEvents } from "~/api/getVenvyEvents";
 import { getClassListings } from "~/api/getClassListings";
 import { getNow } from "~/utils/getNow";
 
@@ -14,7 +14,9 @@ import "./_styles/slides.css";
 const weekFromNow = addWeeks(getNow(), 1);
 
 const [upcomingShows, upcomingClasses, preshowSlideDecks] = await Promise.all([
-  getShowListings({ end: weekFromNow }),
+  getVenvyEvents({
+    endDate: formatISO(weekFromNow) as ISOString,
+  }),
   getClassListings({
     eventId: ClassIDs.UnlockingTheSelf,
   }),

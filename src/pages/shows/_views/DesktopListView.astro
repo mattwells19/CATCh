@@ -1,12 +1,12 @@
 ---
-import type { ShowListing } from "~/api/getShowListings";
+import type { VenvyEvent } from "~/api/getVenvyEvents";
 import CoralButtonLink from "~/components/CoralButtonLink.astro";
 import LinkedImage from "~/components/LinkedImage.astro";
 import ShowDateTime from "~/components/ShowDateTime.astro";
 import TicketIcon from "~/icons/ticket.svg";
 
 type Props = {
-  upcomingShows: Array<ShowListing>;
+  upcomingShows: Array<VenvyEvent>;
 };
 
 const { upcomingShows } = Astro.props;
@@ -14,32 +14,46 @@ const { upcomingShows } = Astro.props;
 
 <ul class="flex-col lg:flex">
   {
-    upcomingShows.map((show) => (
-      <li class="flex items-center justify-between gap-24 px-6 py-12 border-b-2 border-light-purple">
-        <div class="flex gap-12 items-center">
-          <LinkedImage
-            listingImageSrc={show.image}
-            listingTitle={show.name}
-            href={show.listingUrl}
-            width={280}
-            height={158}
-            class="w-70 shrink-0"
-          />
-          <div class="flex flex-col gap-4">
-            <ShowDateTime showDate={show.date} class="w-fit pb-2" />
-            <p class="font-serif text-3xl text-primary-purple">{show.name}</p>
+    upcomingShows.map((show) => {
+      const ticketPricing = show.ticket_pricing.at(0);
+
+      return (
+        <li class="flex items-center justify-between gap-24 px-6 py-12 border-b-2 border-light-purple">
+          <div class="flex gap-12 items-center">
+            <LinkedImage
+              listingImageSrc={show.event_image?.url}
+              listingTitle={show.event_name}
+              href={show.event_url}
+              width={280}
+              height={158}
+              class="w-70 shrink-0"
+            />
+            <div class="flex flex-col gap-4">
+              <ShowDateTime
+                showDate={show.event_starts_at}
+                class="w-fit pb-2"
+              />
+              <p class="font-serif text-3xl text-primary-purple">
+                {show.event_name}
+              </p>
+            </div>
           </div>
-        </div>
-        <div class="flex gap-12 items-center">
-          <p class="font-serif text-primary-purple font-bold text-2xl">
-            {show.price}
-          </p>
-          <CoralButtonLink href={show.listingUrl} class="w-fit pb-2">
-            <TicketIcon name="ticket" />
-            Get Tickets
-          </CoralButtonLink>
-        </div>
-      </li>
-    ))
+          <div class="flex gap-12 items-center">
+            {ticketPricing ? (
+              <p class="font-serif text-primary-purple font-bold text-2xl">
+                {Intl.NumberFormat(undefined, {
+                  style: "currency",
+                  currency: ticketPricing.currency,
+                }).format(ticketPricing.price)}
+              </p>
+            ) : null}
+            <CoralButtonLink href={show.event_url} class="w-fit pb-2">
+              <TicketIcon name="ticket" />
+              Get Tickets
+            </CoralButtonLink>
+          </div>
+        </li>
+      );
+    })
   }
 </ul>

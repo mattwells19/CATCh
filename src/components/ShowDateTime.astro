@@ -1,16 +1,16 @@
 ---
-import type { ShowListing } from "~/api/getShowListings";
-import { formatShowTime } from "~/utils/formatShowTime";
+import { formatShowDate } from "~/utils/formatShowTime";
 import CalendarIcon from "../icons/calendar.svg";
+import type { VenvyEvent } from "~/api/getVenvyEvents";
 
 type Props = {
-  showDate: ShowListing["date"];
+  showDate: VenvyEvent["event_starts_at"];
   class?: string;
 };
 
 const { showDate, class: className } = Astro.props;
 
-const showDateFormatted = formatShowTime(showDate);
+const showDateFormatted = formatShowDate(showDate);
 ---
 
 <div

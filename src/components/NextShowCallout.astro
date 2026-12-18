@@ -1,6 +1,6 @@
 ---
-import type { ShowListing } from "~/api/getShowListings";
-import { formatShowTime } from "~/utils/formatShowTime";
+import type { VenvyEvent } from "~/api/getVenvyEvents";
+import { formatShowDate } from "~/utils/formatShowTime";
 
 import CalendarIcon from "../icons/calendar.svg";
 import TicketIcon from "../icons/ticket.svg";
@@ -8,12 +8,12 @@ import CoralButtonLink from "./CoralButtonLink.astro";
 import LinkedImage from "./LinkedImage.astro";
 
 type Props = {
-  nextShow: ShowListing;
+  nextShow: VenvyEvent;
 };
 
 const { nextShow } = Astro.props;
 
-const showDateFormatted = formatShowTime(nextShow.date);
+const showDateFormatted = formatShowDate(nextShow.event_starts_at);
 ---
 
 <section
@@ -31,27 +31,27 @@ const showDateFormatted = formatShowTime(nextShow.date);
     </div>
 
     <h1 class="text-primary-purple font-bold font-serif text-4xl lg:text-6xl">
-      {nextShow.name}
+      {nextShow.event_name}
     </h1>
 
     {
-      nextShow.showShortDescription ? (
-        <p class="text-black lg:text-xl">{nextShow.showShortDescription}</p>
+      nextShow.event_eyebrow ? (
+        <p class="text-black lg:text-xl">{nextShow.event_eyebrow}</p>
       ) : null
     }
 
-    <CoralButtonLink href={nextShow.listingUrl}>
+    <CoralButtonLink href={nextShow.event_url}>
       <TicketIcon name="ticket" class="size-5" />Get Tickets
     </CoralButtonLink>
   </div>
 
   <LinkedImage
-    href={nextShow.listingUrl}
-    listingTitle={nextShow.name}
-    listingImageSrc={nextShow.image}
+    href={nextShow.event_url}
+    listingTitle={nextShow.event_name}
+    listingImageSrc={nextShow.event_image?.url}
     width={1134}
     height={638}
-    class="lg:w-1/2 lg:min-w-[650px]"
+    class="lg:w-1/2 lg:min-w-162.5"
   />
 
   <!-- <Image
