@@ -1,9 +1,14 @@
 ---
-import { getDaysInMonth, getWeeksInMonth, getDay, isSameDay } from "date-fns";
+import {
+  getDaysInMonth,
+  getWeeksInMonth,
+  getDay,
+  isSameDay,
+  format,
+} from "date-fns";
 import { TZDateMini } from "@date-fns/tz";
-import { toZonedTime } from "date-fns-tz";
 
-import type { ShowListing } from "~/api/getShowListings";
+import type { VenvyEvent } from "~/api/getVenvyEvents";
 import { formatEst } from "~/utils/formatEst";
 import { getNow } from "~/utils/getNow";
 import ShowPreview from "../_components/ShowPreview.astro";
@@ -11,7 +16,7 @@ import ShowPreview from "../_components/ShowPreview.astro";
 type Props = {
   visibleMonth: number;
   visibleYear: number;
-  upcomingShows: Array<ShowListing>;
+  upcomingShows: Array<VenvyEvent>;
 };
 
 const { visibleMonth, visibleYear, upcomingShows } = Astro.props;
@@ -104,7 +109,7 @@ const calendarDays: Array<Array<number>> = (() => {
               "America/New_York",
             );
             const dayListings = upcomingShows.filter((show) =>
-              isSameDay(dayDate, show.date),
+              isSameDay(dayDate, show.event_starts_at),
             );
             const dayOfWeek = getDay(dayDate);
 
@@ -129,10 +134,11 @@ const calendarDays: Array<Array<number>> = (() => {
                   {dayListings.map((listing) => (
                     <li class="hover-card-root">
                       <a
-                        href={listing.listingUrl}
+                        href={listing.event_url}
                         class="block bg-primary-purple text-white py-0.5 px-1 rounded my-1 hover-card-trigger"
                       >
-                        {listing.name} ({formatEst(listing.date, "h:mm a")})
+                        {listing.event_name} (
+                        {format(listing.event_starts_at, "h:mm a")})
                       </a>
                       <div
                         class="hover-card-content"

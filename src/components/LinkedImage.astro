@@ -4,7 +4,7 @@ import { Image } from "astro:assets";
 type Props = {
   href: string;
   listingTitle: string;
-  listingImageSrc: string;
+  listingImageSrc: string | undefined;
   height: number;
   width: number;
   class?: string;
@@ -13,7 +13,7 @@ type Props = {
 const {
   href,
   listingTitle,
-  listingImageSrc,
+  listingImageSrc = "/svgs/CATCh-Placeholder.svg",
   height,
   width,
   class: className,
