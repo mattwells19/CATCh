@@ -1,6 +1,7 @@
 import { toDate } from "date-fns-tz";
 import LRUCache from "quick-lru";
 import { getNow } from "~/utils/getNow";
+import { PLACEHOLDER_IMG } from "~/utils/globalConstants";
 
 export interface TicketLeapEventsResponse {
   data: Array<{
@@ -111,7 +112,7 @@ export async function getTicketLeapListings(
         if (imageUrl) {
           imageUrl = imageUrl.startsWith("//") ? `https:${imageUrl}` : imageUrl;
         } else {
-          imageUrl = "/svgs/CATCh-Placeholder.svg";
+          imageUrl = PLACEHOLDER_IMG;
         }
 
         return {

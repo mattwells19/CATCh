@@ -3,6 +3,8 @@ import { Image } from "astro:assets";
 
 import type { VenvyEvent } from "~/api/getVenvyEvents";
 import ShowDateTime from "~/components/ShowDateTime.astro";
+import { formatPrice } from "~/utils/formatPrice";
+import { PLACEHOLDER_IMG } from "~/utils/globalConstants";
 
 type Props = {
   showListing: VenvyEvent;
@@ -12,18 +14,14 @@ const { showListing } = Astro.props;
 const ticketPricing = showListing.ticket_pricing.at(0);
 ---
 
-<div
-  class="rounded overflow-hidden shadow-xl p-2 bg-peach flex flex-col gap-4 flex-1 min-w-78.75 max-w-125"
->
+<div class="rounded overflow-hidden shadow-xl p-2 bg-peach flex flex-col gap-4 flex-1 min-w-78.75 max-w-125">
   <!-- Borrowed from LinkedImage.astro -->
   <div class="block group relative bg-black w-full">
-    <span
-      class="text-center absolute z-10 inset-0 h-fit m-auto px-1 text-white opacity-0 transition-opacity group-hover:opacity-100"
-    >
+    <span class="text-center absolute z-10 inset-0 h-fit m-auto px-1 text-white opacity-0 transition-opacity group-hover:opacity-100">
       {showListing.event_name}
     </span>
     <Image
-      src={showListing.event_image?.url ?? "/svgs/CATCh-Placeholder.svg"}
+      src={showListing.event_image?.url ?? PLACEHOLDER_IMG}
       alt={showListing.event_image?.alt_text ?? "Placeholder"}
       width={724}
       height={407}
@@ -38,24 +36,15 @@ const ticketPricing = showListing.ticket_pricing.at(0);
       class="w-fit mr-auto py-4"
     />
 
-    {
-      showListing.event_description_html ? (
-        <div
-          class="wysiwyg overflow-auto"
-          set:html={showListing.event_description_html}
-        />
-      ) : null
-    }
+    {showListing.event_description_html ? (
+      <div
+        class="wysiwyg overflow-auto"
+        set:html={showListing.event_description_html}
+      />
+    ) : null}
   </div>
 
-  {
-    ticketPricing ? (
-      <p class="font-bold px-2 pb-4">
-        {Intl.NumberFormat(undefined, {
-          style: "currency",
-          currency: ticketPricing.currency,
-        }).format(ticketPricing.price)}
-      </p>
-    ) : null
-  }
+  {ticketPricing ? (
+    <p class="font-bold px-2 pb-4">{formatPrice(ticketPricing)}</p>
+  ) : null}
 </div>

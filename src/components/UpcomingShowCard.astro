@@ -1,6 +1,7 @@
 ---
 import type { VenvyEvent } from "~/api/getVenvyEvents";
 
+import { formatPrice } from "~/utils/formatPrice";
 import CoralButtonLink from "./CoralButtonLink.astro";
 import ShowDateTime from "./ShowDateTime.astro";
 import LinkedImage from "./LinkedImage.astro";
@@ -14,9 +15,7 @@ const { showListing } = Astro.props;
 const ticketPricing = showListing.ticket_pricing.at(0);
 ---
 
-<div
-  class="rounded overflow-hidden shadow-lg p-2 bg-peach flex flex-col gap-4 flex-1 min-w-78.75 max-w-125"
->
+<div class="rounded overflow-hidden shadow-lg p-2 bg-peach flex flex-col gap-4 flex-1 min-w-78.75 max-w-125">
   <LinkedImage
     listingImageSrc={showListing.event_image?.url}
     listingTitle={showListing.event_name}
@@ -32,28 +31,20 @@ const ticketPricing = showListing.ticket_pricing.at(0);
       class="w-fit mr-auto py-4"
     />
 
-    {
-      showListing.event_description_html ? (
-        <div
-          class="wysiwyg overflow-auto"
-          set:html={showListing.event_description_html}
-        />
-      ) : null
-    }
+    {showListing.event_description_html ? (
+      <div
+        class="wysiwyg overflow-auto"
+        set:html={showListing.event_description_html}
+      />
+    ) : null}
   </div>
 
-  {
-    ticketPricing ? (
-      <p class="font-bold px-2">
-        {Intl.NumberFormat(undefined, {
-          style: "currency",
-          currency: ticketPricing.currency,
-        }).format(ticketPricing.price)}
-      </p>
-    ) : null
-  }
+  {ticketPricing ? (
+    <p class="font-bold px-2">{formatPrice(ticketPricing)}</p>
+  ) : null}
 
   <CoralButtonLink href={showListing.event_url} class="w-full min-w-full">
-    <TicketIcon name="ticket" class="size-5" />Get Tickets
+    <TicketIcon name="ticket" class="size-5" />
+    Get Tickets
   </CoralButtonLink>
 </div>

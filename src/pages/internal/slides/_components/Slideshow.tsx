@@ -15,6 +15,7 @@ import type { VenvyEvent } from "~/api/getVenvyEvents.ts";
 import { CalendarIcon } from "~/icons/CalendarIcon";
 import { formatClassDateRange } from "~/utils/formatClassTime";
 import { formatEst } from "~/utils/formatEst";
+import { PLACEHOLDER_IMG } from "~/utils/globalConstants.ts";
 import UtSGraduationImage from "~/images/UtSGraduatingClass.png";
 import UtSQRCode from "~/images/UtSQRCode.png";
 import { ClickHereIcon } from "./ClickHereIcon.tsx";
@@ -56,7 +57,7 @@ const UpcomingShowSlides = ({ showListings }: UpcomingShowSlidesProps) => {
                       <img
                         src={
                           showListing.event_image?.url ??
-                          "/svgs/CATCh-Placeholder.svg"
+                          PLACEHOLDER_IMG
                         }
                         alt={showListing.event_image?.alt_text ?? "Unknown"}
                         width={280}
@@ -70,7 +71,7 @@ const UpcomingShowSlides = ({ showListings }: UpcomingShowSlidesProps) => {
                         </span>
                         <span>
                           &nbsp;&ndash;&nbsp;
-                          {format(showListing.event_starts_at, "h:mm a")}
+                          {formatEst(showListing.event_starts_at, "h:mm a")}
                         </span>
                       </div>
                     </div>

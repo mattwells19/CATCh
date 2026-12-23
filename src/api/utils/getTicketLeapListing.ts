@@ -1,6 +1,7 @@
 import { toDate } from "date-fns-tz";
 import LRUCache from "quick-lru";
 import { getNow } from "~/utils/getNow";
+import { PLACEHOLDER_IMG } from "~/utils/globalConstants";
 import type {
   TicketLeapEventsResponse,
   TicketLeapListing,
@@ -88,7 +89,7 @@ export async function getTicketLeapEventListings(
       name: event.attributes.name,
       image: event.attributes.image
         ? `https:${event.attributes.image}`
-        : "/svgs/CATCh-Placeholder.svg",
+        : PLACEHOLDER_IMG,
       date: toDate(listing.start, { timeZone: "America/New_York" }),
       listingUrl: `https://events.ticketleap.com/tickets/${
         event.attributes.slug

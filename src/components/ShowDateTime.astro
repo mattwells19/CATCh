@@ -1,5 +1,5 @@
 ---
-import { formatShowDate } from "~/utils/formatShowTime";
+import { formatShowTime } from "~/utils/formatShowTime";
 import CalendarIcon from "../icons/calendar.svg";
 import type { VenvyEvent } from "~/api/getVenvyEvents";
 
@@ -10,7 +10,7 @@ type Props = {
 
 const { showDate, class: className } = Astro.props;
 
-const showDateFormatted = formatShowDate(showDate);
+const showDateFormatted = formatShowTime(showDate);
 ---
 
 <div
@@ -19,7 +19,5 @@ const showDateFormatted = formatShowDate(showDate);
 >
   <CalendarIcon name="calendar" class="size-5" />
 
-  <p class="font-serif font-semibold">
-    {showDateFormatted}
-  </p>
+  <p class="font-serif font-semibold">{showDateFormatted}</p>
 </div>
