@@ -18,6 +18,7 @@ export interface VenvyEvent {
   event_type: string | null; // the type's name
   event_type_key: string | null; // "typ_…", what `type` filters by
   event_name: string;
+  event_seo_description: string;
   event_eyebrow: string | null; // the small line above the title
   event_description: string | null; // plain text
   event_description_html: string | null; // sanitized HTML, as the page shows it
@@ -100,5 +101,33 @@ export const getVenvyEvents = async (filters?: GetVenvyEventsFilters) => {
     },
   }).then((res) => res.json());
 
-  return (eventsResponse as VenvyEventsResponse).events;
+  return (eventsResponse as VenvyEventsResponse).events.map(stripBoilerplateFromHtml);
 };
+
+const stripBoilerplateFromHtml = (event: VenvyEvent): VenvyEvent => {
+  const htmlString = event.event_description_html;
+  if (!htmlString) {
+    return event;
+  }
+
+  const indexOfHeading = htmlString.indexOf("What else can you expect?");
+  if (!indexOfHeading || indexOfHeading === -1) {
+    return event;
+  }
+
+  // walk back up the string to the start of html element surrounding the text
+  let charIndex = indexOfHeading;
+  do {
+    charIndex--;
+  } while (charIndex > 0 && htmlString.charAt(charIndex) !== '<');
+
+  if (charIndex === 0) {
+    return event;
+  }
+
+  const strippedHtml = htmlString.slice(0, charIndex);
+  return {
+    ...event,
+    event_description_html: strippedHtml,
+  }
+}

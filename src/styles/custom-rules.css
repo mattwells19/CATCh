@@ -95,4 +95,8 @@ svg {
       font-size: var(--text-sm);
     }
   }
+
+  img {
+    display: none;
+  }
 }
