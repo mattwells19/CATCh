@@ -1,9 +1,8 @@
 ---
 import { getDaysInMonth, getWeeksInMonth, getDay, isSameDay } from "date-fns";
 import { TZDateMini } from "@date-fns/tz";
-import { toZonedTime } from "date-fns-tz";
 
-import type { ShowListing } from "~/api/getShowListings";
+import type { VenvyEvent } from "~/api/getVenvyEvents";
 import { formatEst } from "~/utils/formatEst";
 import { getNow } from "~/utils/getNow";
 import ShowPreview from "../_components/ShowPreview.astro";
@@ -11,7 +10,7 @@ import ShowPreview from "../_components/ShowPreview.astro";
 type Props = {
   visibleMonth: number;
   visibleYear: number;
-  upcomingShows: Array<ShowListing>;
+  upcomingShows: Array<VenvyEvent>;
 };
 
 const { visibleMonth, visibleYear, upcomingShows } = Astro.props;
@@ -93,65 +92,64 @@ const calendarDays: Array<Array<number>> = (() => {
     </tr>
   </thead>
   <tbody>
-    {
-      calendarDays.map((weekInMonth) => (
-        <tr>
-          {weekInMonth.map((dayInWeek) => {
-            const dayDate = new TZDateMini(
-              visibleYear,
-              visibleMonth,
-              dayInWeek,
-              "America/New_York",
-            );
-            const dayListings = upcomingShows.filter((show) =>
-              isSameDay(dayDate, show.date),
-            );
-            const dayOfWeek = getDay(dayDate);
+    {calendarDays.map((weekInMonth) => (
+      <tr>
+        {weekInMonth.map((dayInWeek) => {
+          const dayDate = new TZDateMini(
+            visibleYear,
+            visibleMonth,
+            dayInWeek,
+            "America/New_York",
+          );
+          const dayListings = upcomingShows.filter((show) =>
+            isSameDay(dayDate, show.event_starts_at),
+          );
+          const dayOfWeek = getDay(dayDate);
 
-            return dayInWeek === -1 ? (
-              <td />
-            ) : (
-              <td
-                class="w-[14%] h-40 align-top p-2 border border-gray-200"
+          return dayInWeek === -1 ? (
+            <td />
+          ) : (
+            <td
+              class="w-[14%] h-40 align-top p-2 border border-gray-200"
+              class:list={{
+                "bg-violet-100": isSameDay(dayDate, now),
+              }}
+            >
+              <span
+                title={formatEst(dayDate, "MMMM do, yyyy")}
                 class:list={{
-                  "bg-violet-100": isSameDay(dayDate, now),
+                  "font-bold": isSameDay(dayDate, now),
                 }}
               >
-                <span
-                  title={formatEst(dayDate, "MMMM do, yyyy")}
-                  class:list={{
-                    "font-bold": isSameDay(dayDate, now),
-                  }}
-                >
-                  {dayInWeek}
-                </span>
-                <ul>
-                  {dayListings.map((listing) => (
-                    <li class="hover-card-root">
-                      <a
-                        href={listing.listingUrl}
-                        class="block bg-primary-purple text-white py-0.5 px-1 rounded my-1 hover-card-trigger"
-                      >
-                        {listing.name} ({formatEst(listing.date, "h:mm a")})
-                      </a>
-                      <div
-                        class="hover-card-content"
-                        class:list={{
-                          // 4 = Wednesday
-                          "left-full": dayOfWeek < 4,
-                          "right-full": dayOfWeek >= 4,
-                        }}
-                      >
-                        <ShowPreview showListing={listing} />
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </td>
-            );
-          })}
-        </tr>
-      ))
-    }
+                {dayInWeek}
+              </span>
+              <ul>
+                {dayListings.map((listing) => (
+                  <li class="hover-card-root">
+                    <a
+                      href={listing.event_url}
+                      class="block bg-primary-purple text-white py-0.5 px-1 rounded my-1 hover-card-trigger"
+                    >
+                      {listing.event_name} (
+                      {formatEst(listing.event_starts_at, "h:mm a")})
+                    </a>
+                    <div
+                      class="hover-card-content"
+                      class:list={{
+                        // 4 = Wednesday
+                        "left-full": dayOfWeek < 4,
+                        "right-full": dayOfWeek >= 4,
+                      }}
+                    >
+                      <ShowPreview showListing={listing} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </td>
+          );
+        })}
+      </tr>
+    ))}
   </tbody>
 </table>

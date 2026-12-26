@@ -1,10 +1,10 @@
 ---
-import type { ShowListing } from "~/api/getShowListings";
 import { formatShowTime } from "~/utils/formatShowTime";
 import CalendarIcon from "../icons/calendar.svg";
+import type { VenvyEvent } from "~/api/getVenvyEvents";
 
 type Props = {
-  showDate: ShowListing["date"];
+  showDate: VenvyEvent["event_starts_at"];
   class?: string;
 };
 
@@ -19,7 +19,5 @@ const showDateFormatted = formatShowTime(showDate);
 >
   <CalendarIcon name="calendar" class="size-5" />
 
-  <p class="font-serif font-semibold">
-    {showDateFormatted}
-  </p>
+  <p class="font-serif font-semibold">{showDateFormatted}</p>
 </div>

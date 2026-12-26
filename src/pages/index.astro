@@ -1,5 +1,5 @@
 ---
-import { getShowListings } from "~/api/getShowListings";
+import { getVenvyEvents } from "~/api/getVenvyEvents";
 import { getClassListings } from "~/api/getClassListings";
 import { getHomepageOverride } from "~/api/getHomepageOverride";
 
@@ -11,7 +11,8 @@ import NextShowCallout from "~/components/NextShowCallout.astro";
 import UpcomingShowCard from "~/components/UpcomingShowCard.astro";
 import HomepageOverride from "~/components/HomepageOverride.astro";
 
-const upcomingShowsPromise = getShowListings({
+const upcomingShowsPromise = getVenvyEvents({
+  eventTypes: ["Show"],
   limit: 5,
 });
 const upcomingClassesPromise = getClassListings({

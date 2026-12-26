@@ -1,5 +1,5 @@
 ---
-import type { ShowListing } from "~/api/getShowListings";
+import type { VenvyEvent } from "~/api/getVenvyEvents";
 import { formatShowTime } from "~/utils/formatShowTime";
 
 import CalendarIcon from "../icons/calendar.svg";
@@ -8,57 +8,42 @@ import CoralButtonLink from "./CoralButtonLink.astro";
 import LinkedImage from "./LinkedImage.astro";
 
 type Props = {
-  nextShow: ShowListing;
+  nextShow: VenvyEvent;
 };
 
 const { nextShow } = Astro.props;
 
-const showDateFormatted = formatShowTime(nextShow.date);
+const showDateFormatted = formatShowTime(nextShow.event_starts_at);
 ---
 
-<section
-  class="relative flex flex-col-reverse items-center gap-4 bg-(image:--shapes) lg:flex lg:flex-row lg:gap-12 lg:justify-around lg:px-16 lg:py-12"
->
+<section class="relative flex flex-col-reverse items-center gap-4 bg-(image:--shapes) lg:flex lg:flex-row lg:gap-12 lg:justify-around lg:px-16 lg:py-12">
   <div class="flex flex-col gap-8 px-4 lg:px-0">
-    <div
-      class="flex items-center gap-2 border-b-2 border-light-purple text-primary-purple w-fit mr-auto py-4"
-    >
+    <div class="flex items-center gap-2 border-b-2 border-light-purple text-primary-purple w-fit mr-auto py-4">
       <CalendarIcon name="calendar" class="size-5" />
 
-      <p class="font-serif font-semibold lg:text-xl">
-        {showDateFormatted}
-      </p>
+      <p class="font-serif font-semibold lg:text-xl">{showDateFormatted}</p>
     </div>
 
     <h1 class="text-primary-purple font-bold font-serif text-4xl lg:text-6xl">
-      {nextShow.name}
+      {nextShow.event_name}
     </h1>
 
-    {
-      nextShow.showShortDescription ? (
-        <p class="text-black lg:text-xl">{nextShow.showShortDescription}</p>
-      ) : null
-    }
+    {nextShow.event_seo_description ? (
+      <p class="text-black lg:text-xl">{nextShow.event_seo_description}</p>
+    ) : null}
 
-    <CoralButtonLink href={nextShow.listingUrl}>
-      <TicketIcon name="ticket" class="size-5" />Get Tickets
+    <CoralButtonLink href={nextShow.event_url}>
+      <TicketIcon name="ticket" class="size-5" />
+      Get Tickets
     </CoralButtonLink>
   </div>
 
   <LinkedImage
-    href={nextShow.listingUrl}
-    listingTitle={nextShow.name}
-    listingImageSrc={nextShow.image}
+    href={nextShow.event_url}
+    listingTitle={nextShow.event_name}
+    listingImageSrc={nextShow.event_image?.url}
     width={1134}
     height={638}
-    class="lg:w-1/2 lg:min-w-[650px]"
+    class="lg:w-1/2 lg:min-w-162.5"
   />
-
-  <!-- <Image
-    src={CastLaughingBackground}
-    width="1598"
-    height="847"
-    alt="Cast members laughing"
-    class="absolute -z-10 top-2/3 left-1/3"
-  /> -->
 </section>

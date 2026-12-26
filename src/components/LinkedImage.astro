@@ -1,10 +1,11 @@
 ---
 import { Image } from "astro:assets";
+import { PLACEHOLDER_IMG } from "~/utils/globalConstants";
 
 type Props = {
   href: string;
   listingTitle: string;
-  listingImageSrc: string;
+  listingImageSrc: string | undefined;
   height: number;
   width: number;
   class?: string;
@@ -13,7 +14,7 @@ type Props = {
 const {
   href,
   listingTitle,
-  listingImageSrc,
+  listingImageSrc = PLACEHOLDER_IMG,
   height,
   width,
   class: className,
@@ -26,9 +27,7 @@ const {
   class="block group relative bg-black"
   class:list={className}
 >
-  <span
-    class="text-center absolute z-10 inset-0 h-fit m-auto px-1 text-white opacity-0 transition-opacity group-hover:opacity-100"
-  >
+  <span class="text-center absolute z-10 inset-0 h-fit m-auto px-1 text-white opacity-0 transition-opacity group-hover:opacity-100">
     {listingTitle}
   </span>
   <Image

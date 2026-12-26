@@ -7,35 +7,32 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { TZDateMini } from "@date-fns/tz";
+import { format, formatISO } from "date-fns";
 
 import type { ClassListing } from "~/api/getClassListings";
 import type { PreshowSlides } from "~/api/getPreshowSlides";
-import type { ShowListing } from "~/api/getShowListings";
+import type { VenvyEvent } from "~/api/getVenvyEvents.ts";
 import { CalendarIcon } from "~/icons/CalendarIcon";
 import { formatClassDateRange } from "~/utils/formatClassTime";
 import { formatEst } from "~/utils/formatEst";
+import { PLACEHOLDER_IMG } from "~/utils/globalConstants.ts";
 import UtSGraduationImage from "~/images/UtSGraduatingClass.png";
 import UtSQRCode from "~/images/UtSQRCode.png";
 import { ClickHereIcon } from "./ClickHereIcon.tsx";
 
 interface UpcomingShowSlidesProps {
-  showListings: Array<ShowListing>;
+  showListings: Array<VenvyEvent>;
 }
 
 const UpcomingShowSlides = ({ showListings }: UpcomingShowSlidesProps) => {
   const showGroupings = showListings.reduce((acc, showListing) => {
-    const showDay = new TZDateMini(
-      showListing.date.getFullYear(),
-      showListing.date.getMonth(),
-      showListing.date.getDate(),
-      "America/New_York",
-    );
-
-    const listings = acc.get(showDay.getTime()) ?? [];
-    acc.set(showDay.getTime(), [...listings, showListing]);
+    const showDay = formatISO(showListing.event_starts_at, {
+      representation: "date",
+    }) as ISODate;
+    const listings = acc.get(showDay) ?? [];
+    acc.set(showDay, [...listings, showListing]);
     return acc;
-  }, new Map<number, Array<ShowListing>>());
+  }, new Map<ISODate, Array<VenvyEvent>>());
 
   return (
     <div className="bg-peach px-[4vw] py-[4vh] w-full aspect-video overflow-hidden">
@@ -53,23 +50,28 @@ const UpcomingShowSlides = ({ showListings }: UpcomingShowSlidesProps) => {
               <ul className="flex flex-wrap gap-4 py-4 px-2">
                 {showListings.map((showListing) => (
                   <li
-                    key={showListing.id}
+                    key={showListing.event_id}
                     className="flex items-center justify-between gap-4 mt-[2vh]"
                   >
                     <div className="flex gap-4 items-center">
                       <img
-                        src={showListing.image}
-                        alt={showListing.name}
+                        src={
+                          showListing.event_image?.url ??
+                          PLACEHOLDER_IMG
+                        }
+                        alt={showListing.event_image?.alt_text ?? "Unknown"}
                         width={280}
                         height={158}
                         className="w-2/5"
                       />
 
                       <div className="text-primary-purple text-2xl font-serif">
-                        <span className="font-bold">{showListing.name}</span>
+                        <span className="font-bold">
+                          {showListing.event_name}
+                        </span>
                         <span>
                           &nbsp;&ndash;&nbsp;
-                          {formatEst(showListing.date, "h:mm a")}
+                          {formatEst(showListing.event_starts_at, "h:mm a")}
                         </span>
                       </div>
                     </div>
@@ -86,7 +88,7 @@ const UpcomingShowSlides = ({ showListings }: UpcomingShowSlidesProps) => {
         </p>
         <div className="relative">
           <p>catch.theater/shows</p>
-          <div className="absolute -right-[1vw] -bottom-full">
+          <div className="absolute right-[-1vw] -bottom-full">
             <ClickHereIcon />
           </div>
         </div>
@@ -142,7 +144,7 @@ const UpcomingClassSlides = ({ classListings }: UpcomingClassSlidesProps) => {
               </p>
               <div className="relative">
                 <p>catch.theater/classes</p>
-                <div className="absolute -right-[1vw] -bottom-full">
+                <div className="absolute right-[-1vw] -bottom-full">
                   <ClickHereIcon />
                 </div>
               </div>
@@ -202,7 +204,7 @@ const Slide = ({ slide, onVideoEnded }: SlideProps) => {
 interface SlideshowProps {
   slides: PreshowSlides["slides"];
   secondsPerSlide: PreshowSlides["secondsPerSlide"];
-  upcomingShows: Array<ShowListing>;
+  upcomingShows: Array<VenvyEvent>;
   upcomingClasses: Array<ClassListing>;
 }
 
